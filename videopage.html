@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Watch Video</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/videopage.css" />
+  </head>
+
+  <body id="body">
+    <div class="page-wrap">
+
+      <!-- Background — fixed, full-screen -->
+      <img src="./assets/images/videobg.png" alt="" class="video-page-bg" />
+      <!-- Dark overlay #591313 multiply -->
+      <div class="video-dark-overlay"></div>
+
+      <!-- Sizing wrapper -->
+      <div id="sizing-wrapper">
+        <div id="canvas">
+
+          <!-- ── Video player ─────────────────────────── -->
+          <div class="video-player-container">
+            <!-- Poster / placeholder image -->
+            <img
+              src="./assets/images/sample1.png"
+              alt=""
+              class="video-poster"
+              id="video-poster"
+            />
+            <!-- Actual video -->
+            <video
+              id="main-video"
+              controls
+              autoplay
+              playsinline
+            ></video>
+          </div>
+
+          <!-- ── Close button ───────────────────────────── -->
+          <img
+            src="./assets/images/close.png"
+            alt="Close"
+            class="video-close-btn"
+            id="video-close-btn"
+            onclick="closePage()"
+          />
+
+        </div>
+      </div>
+
+    </div>
+
+    <script src="./js/videopage.js"></script>
+  </body>
+</html>

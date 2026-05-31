@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 59.6562 59.6562" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="E421, Back, buttons, multimedia, play, stop" filter="url(#filter0_d_143_3004)">
+<path id="Vector" d="M29.8281 51.6562C44.0926 51.6562 55.6562 40.0926 55.6562 25.8281C55.6562 11.5636 44.0926 0 29.8281 0C15.5636 0 4 11.5636 4 25.8281C4 40.0926 15.5636 51.6562 29.8281 51.6562Z" fill="var(--fill-0, #D55B9A)"/>
+<g id="Vector_2">
+<path d="M26.4589 20.2128L20.845 25.8278L26.4589 31.4428" fill="var(--fill-0, #D55B9A)"/>
+<path d="M26.4589 20.2128L20.845 25.8278L26.4589 31.4428" stroke="var(--stroke-0, white)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path id="Vector_3" d="M40.0908 26H21" stroke="var(--stroke-0, white)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<filter id="filter0_d_143_3004" x="0" y="0" width="59.6562" height="59.6562" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_143_3004"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_143_3004" result="shape"/>
+</filter>
+</defs>
+</svg>

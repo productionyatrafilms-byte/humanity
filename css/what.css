@@ -1,0 +1,100 @@
+/* ==========================================
+   what.css — What Happens Page
+   Canvas: 1920 × 1299px
+   ========================================== */
+
+:root {
+    --font-goldman: 'Goldman', sans-serif;
+    --color-white: #ffffff;
+}
+
+/* ---------- Title text ---------- */
+.what-title {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    right: 10%;
+    transform: translateY(-50%);
+    text-align: center;
+    font-family: var(--font-goldman);
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--color-white);
+    margin: 0;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* ---------- Click hints ---------- */
+.what-click-hint {
+    font-family: var(--font-goldman);
+    font-size: 48px;
+    color: var(--color-white);
+    text-shadow: 0 15px 15px #000000;
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+/* ---------- Story images ---------- */
+.what-story {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+/* ---------- Bottom text ---------- */
+.what-text {
+    font-family: var(--font-goldman);
+    font-size: 48px;
+    color: var(--color-white);
+    text-shadow: 0 15px 15px #000000;
+    text-align: center;
+    margin: 0;
+    line-height: 1.2;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.what-text--deed,
+.what-text--outcome { display: none; }
+
+/* ==========================================
+   STATE MACHINE — data-state on #canvas
+   ========================================== */
+
+/* State 0: angel clickable */
+[data-state="0"] .what-click-left  { opacity: 1; pointer-events: auto; }
+
+/* State 1: g1.1 + left deed text; devil clickable */
+[data-state="1"] .what-g1-1                        { opacity: 1; }
+[data-state="1"] .what-text-left                   { opacity: 1; }
+[data-state="1"] .what-text-left .what-text--deed  { display: block; }
+[data-state="1"] .what-click-right                 { opacity: 1; pointer-events: auto; }
+
+/* State 2: g1.1 + b1.1, both deed texts; angel clickable */
+[data-state="2"] .what-g1-1                         { opacity: 1; }
+[data-state="2"] .what-b1-1                         { opacity: 1; }
+[data-state="2"] .what-text-left                    { opacity: 1; }
+[data-state="2"] .what-text-right                   { opacity: 1; }
+[data-state="2"] .what-text-left  .what-text--deed  { display: block; }
+[data-state="2"] .what-text-right .what-text--deed  { display: block; }
+[data-state="2"] .what-click-left                   { opacity: 1; pointer-events: auto; }
+
+/* State 3: g1.2 + punya outcome; devil clickable */
+[data-state="3"] .what-g1-2                            { opacity: 1; }
+[data-state="3"] .what-text-left                       { opacity: 1; }
+[data-state="3"] .what-text-left .what-text--outcome   { display: block; }
+[data-state="3"] .what-click-right                     { opacity: 1; pointer-events: auto; }
+
+/* State 4: g1.2 + b1.2, both outcomes; no click */
+[data-state="4"] .what-g1-2                             { opacity: 1; }
+[data-state="4"] .what-b1-2                             { opacity: 1; }
+[data-state="4"] .what-text-left                        { opacity: 1; }
+[data-state="4"] .what-text-right                       { opacity: 1; }
+[data-state="4"] .what-text-left  .what-text--outcome   { display: block; }
+[data-state="4"] .what-text-right .what-text--outcome   { display: block; }

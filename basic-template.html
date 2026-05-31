@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Title</title>
+    <link rel="stylesheet" href="./assets/plugins/swiper-bundle.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .page-wrap {
+            width: 100vw;
+            height: 100vh;
+            height: var(--vh, 100vh);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #sizing-wrapper {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        #canvas {
+            width: 1920px;
+            height: 1080px;
+            transform-origin: top left;
+            position: absolute;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+        }
+
+        /* Back / Home button — always fixed, always vw/vh units */
+        .nav-btn {
+            position: fixed;
+            left: 2vw;
+            top: 2.87vh;
+            width: 4.95vw;
+            height: 7.69vh;
+            object-fit: contain;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        /* Language switcher — always fixed */
+        #language {
+            position: fixed;
+            top: 1vh;
+            right: 1vw;
+            z-index: 10;
+            display: flex;
+            gap: 0.5vw;
+        }
+    </style>
+</head>
+
+<body id="body">
+
+    <div class="page-wrap">
+
+        <!-- Language switcher — never touch -->
+        <div id="language">
+            <label><input type="radio" onclick="val('English')" name="lang" id="en" value="English" checked><span>E</span></label>
+            <label><input type="radio" onclick="val('Hindi')"   name="lang" id="hi" value="Hindi">  <span>H</span></label>
+            <label><input type="radio" onclick="val('Gujrati')" name="lang" id="gu" value="Gujrati"><span>G</span></label>
+        </div>
+
+        <!-- Sizing wrapper -->
+        <div id="sizing-wrapper">
+            <!-- Fixed canvas — all content goes here -->
+            <div id="canvas">
+
+                <!-- Background image — full canvas -->
+                <img src="./assets/images/bg.png" alt="background"
+                    style="position:absolute; top:0; left:0; width:1920px; height:1080px; object-fit:cover;" />
+
+                <!-- Page content here -->
+
+            </div>
+        </div>
+
+        <!-- Home button — OUTSIDE canvas, inside page-wrap — never touch -->
+        <img
+            src="./assets/images/home.png"
+            alt="Home"
+            class="nav-btn"
+            onclick="window.location.href='index.html'"
+        />
+
+    </div>
+
+    <script src="./assets/js/jquery-3.7.1.js"></script>
+    <script src="./assets/js/swiper-bundle.min.js"></script>
+    <script src="./assets/js/custom.js"></script>
+    <script>
+        // ── Canvas scale ──────────────────────────────────────────────
+        const CANVAS_W = 1920;
+        const CANVAS_H = 1080;
+
+        (function () {
+            let lastW = -1;
+
+            function updateScale() {
+                const w = window.innerWidth;
+                if (w !== lastW) {
+                    lastW = w;
+                    const scale = Math.min(w / CANVAS_W, window.innerHeight / CANVAS_H);
+                    const wrapper = document.getElementById("sizing-wrapper");
+                    const canvas  = document.getElementById("canvas");
+                    wrapper.style.width  = CANVAS_W * scale + "px";
+                    wrapper.style.height = CANVAS_H * scale + "px";
+                    canvas.style.transform = "scale(" + scale + ")";
+                }
+            }
+
+            updateScale();
+            window.addEventListener("resize", updateScale);
+        })();
+
+        // ── --vh variable (width-gated — ignores address bar show/hide) ──
+        (function () {
+            let lastW = -1;
+
+            function setVh() {
+                const w = window.innerWidth;
+                if (w !== lastW) {
+                    lastW = w;
+                    const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+                    document.documentElement.style.setProperty("--vh", h + "px");
+                }
+            }
+
+            setVh();
+            window.addEventListener("resize", setVh);
+        })();
+    </script>
+
+</body>
+
+</html>

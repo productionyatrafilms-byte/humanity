@@ -1,0 +1,372 @@
+/* ═══════════════════════════════════════════════════════
+   practice.css — How can we practice Humanity?
+   Canvas: 1920×1080px. All values inside #canvas are px.
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Background ──────────────────────────────────────── */
+.practice-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Circular mask (large partial circle, left side) ──── */
+.circle-mask {
+  position: absolute;
+  left: -320px;
+  top: 140px;
+  width: 1160px;
+  height: 1100px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+  background: transparent;
+  border: 18px solid #9f2632;
+  box-sizing: border-box;
+}
+
+.circle-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  object-position: center center;
+  will-change: transform;
+}
+
+/* ── Pointer nudge animations ────────────────────────── */
+@keyframes pointerNudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(14px);
+  }
+  50% {
+    transform: translateX(0);
+  }
+  75% {
+    transform: translateX(10px);
+  }
+}
+
+/* Nudges toward the card (left) — for right-side pointer */
+@keyframes pointerNudgeLeft {
+  0%,
+  100% {
+    transform: scaleX(-1) translateX(0);
+  }
+  25% {
+    transform: scaleX(-1) translateX(14px);
+  }
+  50% {
+    transform: scaleX(-1) translateX(0);
+  }
+  75% {
+    transform: scaleX(-1) translateX(10px);
+  }
+}
+
+/* ── Result page title card — pointer on the right ───── */
+.result-titlecard-box {
+  position: absolute;
+  left: 1140px;
+  top: 110px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.result-pointer-img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  animation: pointerNudgeLeft 1.6s ease-in-out infinite;
+}
+
+.result-titlecard-inner {
+  background: #ee5959;
+  border-radius: 30px;
+  padding: 22px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 490px;
+}
+
+.result-titlecard-inner span {
+  font-family: "Poppins", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Title card (CSS/HTML version) ─────────────────── */
+.practice-titlecard-box {
+  position: absolute;
+  left: 1140px;
+  top: 110px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.practice-pointer-img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  animation: pointerNudge 1.6s ease-in-out infinite;
+}
+
+.practice-titlecard-inner {
+  background: #ee5959;
+  border-radius: 30px;
+  padding: 50px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 490px;
+}
+
+.practice-titlecard-inner span {
+  font-family: "Poppins", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Slide transitions are handled entirely by JS inline styles ── */
+/* Both elements slide simultaneously for a continuous feel           */
+
+/* ── Slide text area ─────────────────────────────────── */
+.slide-text-area {
+  position: absolute;
+  left: 1126px;
+  top: 455px;
+  width: 697px;
+  height: 270px;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.slide-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+  line-height: 1.45;
+  letter-spacing: 0.5px;
+  margin: 0;
+  will-change: transform;
+}
+
+/* ── Watch Video button ──────────────────────────────── */
+.watch-video-btn {
+  position: absolute;
+  left: 1666px;
+  top: 701px;
+  width: 157px;
+  height: 49px;
+  object-fit: contain;
+  z-index: 4;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    opacity 0.3s ease;
+}
+
+.watch-video-btn:hover {
+  transform: scale(1.06);
+}
+
+.watch-video-btn.hidden {
+  display: none;
+}
+
+/* ── HUMANITY letters (bottom right) — piano-key hover ── */
+.letter-wrap {
+  position: absolute;
+  cursor: pointer;
+  overflow: visible;
+  z-index: 2;
+}
+
+.letter-wrap .humanity-letter-practice {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top;
+  transform-origin: top center;
+  transition:
+    transform 0.1s ease-in,
+    filter 0.1s ease-in;
+}
+
+.letter-wrap:hover .humanity-letter-practice {
+  transform: translateY(50px);
+  filter: drop-shadow(0px 8px 5px rgba(0, 0, 0, 0.4));
+  transition:
+    transform 0.08s ease-in,
+    filter 0.08s ease-in;
+}
+
+.letter-wrap:not(:hover) .humanity-letter-practice {
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.25s ease-out;
+}
+
+/* ── Bottom pagination ───────────────────────────────── */
+.bottom-nav {
+  position: absolute;
+  left: 85px;
+  top: 959px;
+  width: 474px;
+  height: 52px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.nav-arrow-img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.nav-arrow-img:hover {
+  transform: scale(1.12);
+}
+
+.dots-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  justify-content: center;
+}
+
+.slide-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.slide-dot:hover {
+  background: rgba(255, 255, 255, 0.65);
+  transform: scale(1.15);
+}
+
+.slide-dot.active {
+  background: #fff;
+  transform: scale(1.15);
+}
+
+/* ── Home button (fixed, outside canvas) ─────────────── */
+.practice-home-btn {
+  position: fixed;
+  left: 2vw;
+  top: 2.87vh;
+  width: 4.95vw;
+  height: 7.69vh;
+  object-fit: contain;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* ── Language switcher (fixed, outside canvas) ─────────── */
+#langSelect {
+  position: fixed;
+  top: 2vh;
+  right: 1.5vw;
+  z-index: 999999;
+}
+
+#language {
+  background-color: transparent;
+  border: 0.12vw solid white;
+  border-radius: 4vw;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  padding: 0.1vw 0.3vw;
+}
+
+#language label {
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.3vw;
+}
+
+#language label input {
+  display: none;
+}
+
+#language label span {
+  border: 0.1vw solid white;
+  font-size: 1vw;
+  padding: 0.5vw 0.8vw;
+  border-radius: 50%;
+  font-family: "Hindi", sans-serif;
+  color: white;
+}
+
+#language input:checked + span {
+  background: #fff;
+  color: black;
+  border-color: black;
+}
+
+/* ── Fade transition for slide content ───────────────── */
+.fade-out {
+  opacity: 0;
+}
+
+.fade-in {
+  opacity: 1;
+}

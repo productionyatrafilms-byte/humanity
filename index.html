@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Humanity</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/index.css">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .page-wrap {
+            width: 100vw;
+            height: 100vh;
+            height: var(--vh, 100vh);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #sizing-wrapper {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        #canvas {
+            width: 1920px;
+            height: 1080px;
+            transform-origin: top left;
+            position: absolute;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+        }
+
+        /* Full-screen backgrounds — behind everything */
+        .page-bg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Ensure canvas content sits above backgrounds */
+        #sizing-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body id="body">
+
+    <div class="page-wrap">
+
+        <!-- Backgrounds — fixed, full-screen, outside canvas -->
+        <img src="./assets/images/bg1.png" id="bg1" alt="" class="page-bg" />
+        <img src="./assets/images/bg2.png" id="bg2" alt="" class="page-bg" style="display:none;" />
+
+        <!-- Language switcher — fixed, outside canvas, shown only in Frame 5 -->
+        <div id="langSelect">
+            <div id="language">
+                <label><input type="radio" onclick="val('English')" name="lang" id="en" value="English" checked><span>E</span></label>
+                <label><input type="radio" onclick="val('Hindi')"   name="lang" id="hi" value="Hindi">  <span>H</span></label>
+                <label><input type="radio" onclick="val('Gujrati')" name="lang" id="gu" value="Gujrati"><span>G</span></label>
+            </div>
+        </div>
+
+        <!-- Sizing wrapper -->
+        <div id="sizing-wrapper">
+            <div id="canvas">
+
+                <!-- ════════════════════════════════════════
+                     FRAME 2 — Splash (initial state)
+                     ════════════════════════════════════════ -->
+                <div id="frame2">
+
+                    <!-- HUMANITY letters — large -->
+                    <div class="letter-wrap" style="left:261px;top:483px;width:181px;height:814px;">
+                        <img src="./assets/images/h.png" alt="H" class="humanity-letter" />
+                    </div>
+                    <div class="letter-wrap" style="left:455px;top:483px;width:161px;height:886px;">
+                        <img src="./assets/images/u.png" alt="U" class="humanity-letter" />
+                    </div>
+                    <div class="letter-wrap" style="left:627px;top:479px;width:268px;height:888px;">
+                        <img src="./assets/images/m.png" alt="M" class="humanity-letter" />
+                    </div>
+                    <div class="letter-wrap" style="left:906px;top:483px;width:163px;height:886px;">
+                        <img src="./assets/images/a.png" alt="A" class="humanity-letter" />
+                    </div>
+                    <div class="letter-wrap" style="left:1079px;top:483px;width:164px;height:886px;">
+                        <img src="./assets/images/n.png" alt="N" class="humanity-letter" />
+                    </div>
+                    <div class="letter-wrap" style="left:1243px;top:402px;width:76px;height:967px;">
+                        <img src="./assets/images/i.png" alt="I" class="humanity-letter" />
+                    </div>
+                    <div class="letter-wrap" style="left:1319px;top:493px;width:165px;height:874px;">
+                        <img src="./assets/images/t.png" alt="T" class="humanity-letter" />
+                    </div>
+                    <div class="letter-wrap" style="left:1497px;top:415px;width:162px;height:954px;">
+                        <img src="./assets/images/y.png" alt="Y" class="humanity-letter" />
+                    </div>
+
+                    <!-- Downarrow button -->
+                    <img src="./assets/images/downarrow.png"
+                        id="downarrow-btn"
+                        alt="Down" />
+
+                </div>
+                <!-- /frame2 -->
+
+
+                <!-- ════════════════════════════════════════
+                     FRAME 5 — Main Menu
+                     ════════════════════════════════════════ -->
+                <div id="frame5">
+
+                    <!-- HUMANITY letters — smaller, at bottom -->
+                    <div class="letter-wrap" style="left:388px;top:787.26px;width:148.057px;height:665.847px;">
+                        <img src="./assets/images/h.png" alt="H" class="humanity-letter" />
+                    </div>
+                    <div class="letter-wrap" style="left:546.69px;top:787.26px;width:131.697px;height:724.742px;">
+                        <img src="./assets/images/u.png" alt="U" class="humanity-letter" />
+                    </div>
+                    <div class="letter-wrap" style="left:687.39px;top:783.99px;width:219.222px;height:726.378px;">
+                        <img src="./assets/images/m.png" alt="M" class="humanity-letter" />
+                    </div>
+                    <div class="letter-wrap" style="left:915.61px;top:787.26px;width:133.333px;height:724.742px;">
+                        <img src="./assets/images/a.png" alt="A" class="humanity-letter" />
+                    </div>
+                    <div class="letter-wrap" style="left:1057.12px;top:787.26px;width:134.151px;height:724.742px;">
+                        <img src="./assets/images/n.png" alt="N" class="humanity-letter" />
+                    </div>
+                    <div class="letter-wrap" style="left:1191.27px;top:721px;width:62.168px;height:791px;">
+                        <img src="./assets/images/i.png" alt="I" class="humanity-letter" />
+                    </div>
+                    <div class="letter-wrap" style="left:1253.44px;top:795.44px;width:134.969px;height:714.927px;">
+                        <img src="./assets/images/t.png" alt="T" class="humanity-letter" />
+                    </div>
+                    <div class="letter-wrap" style="left:1399.04px;top:731.63px;width:132.515px;height:780.366px;">
+                        <img src="./assets/images/y.png" alt="Y" class="humanity-letter" />
+                    </div>
+
+                    <!-- ── Card "What is Humanity?" (upper-center) ── -->
+                    <!-- Click zone matches Figma container: left=629, top=46, w=504, h=343 -->
+                    <div id="card-whatis" class="card-area"></div>
+
+                    <!-- oval.png — "What is Humanity?" card background -->
+                    <img src="./assets/images/oval.png"
+                        id="ellipse26" alt=""
+                        style="position:absolute;left:678.5px;top:61px;width:453px;height:252px;pointer-events:none;" />
+                    <!-- Text "What is Humanity?" — canvas-absolute -->
+                    <div id="text-whatis" class="card-text"></div>
+
+                    <!-- ── Card "What is the result?" (lower-left) ── -->
+                    <div id="card-result" class="card-area">
+                        <!-- Union3 shape (card-what.svg) -->
+                        <div class="card-shape" style="transform:rotate(-6.02deg);">
+                            <img src="./assets/images/Union.png"
+                                alt="card shape"
+                                style="width:336px;height:354px;display:block;" />
+                        </div>
+                    </div>
+                    <!-- Text "What is the result?" — outside card div, positioned absolutely -->
+                    <div id="text-result" class="card-text"></div>
+
+                    <!-- ── Card "How can we practice?" (right) ── -->
+                    <div id="card-practice" class="card-area">
+                        <!-- Polygon1 shape (card-result.svg) -->
+                        <div class="card-shape" style="transform:rotate(-10.7deg);width:477px;height:477px;display:flex;align-items:flex-start;justify-content:center;padding-top:14.98px;">
+                            <img src="./assets/images/Polygon.png"
+                                alt="card shape"
+                                style="width:393px;height:343px;display:block;" />
+                        </div>
+                    </div>
+                    <!-- Text "How can we practice?" — positioned absolutely -->
+                    <div id="text-practice" class="card-text"></div>
+
+                </div>
+                <!-- /frame5 -->
+
+            </div>
+        </div>
+
+        <!-- Back button — fixed, outside canvas, shown only in Frame 5 -->
+        <img
+            src="./assets/images/back button.png"
+            id="back-btn"
+            alt="Back" />
+
+    </div>
+
+    <script src="./js/jquery-3.7.1.js"></script>
+    <script src="./js/data-loader.js"></script>
+    <script src="./js/swiper-bundle.min.js"></script>
+    <script src="./js/custom.js"></script>
+    <script src="./js/index.js"></script>
+
+</body>
+
+</html>

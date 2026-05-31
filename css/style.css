@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;600;700;800&family=Hind:wght@600&family=Noto+Sans+Gujarati:wght@600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: Poppins;
+    background: #000;
+}
+
+/* ── Canvas wrapper ───────────────────────────────────────── */
+.page-wrap {
+    width: 100vw;
+    height: 100vh;
+    height: var(--vh, 100vh);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#sizing-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+#canvas {
+    transform-origin: top left;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1920px;
+    height: 1080px;
+}
+
+/* ── Home / Back button — fixed, outside canvas ───────────── */
+.nav-btn {
+    position: fixed;
+    left: 2vw;
+    top: 2.87vh;
+    width: 4.95vw;
+    height: 7.69vh;
+    object-fit: contain;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* ── Language switcher — fixed, outside canvas ────────────── */
+#langSelect {
+    position: fixed;
+    top: 2vh;
+    right: 1.5vw;
+    z-index: 999999;
+}
+
+#language {
+    background-color: transparent;
+    border: 0.12vw solid white;
+    border-radius: 4vw;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    padding: 0.1vw 0.3vw;
+}
+
+#language label {
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.3vw;
+}
+
+#language label input {
+    display: none;
+}
+
+#language label span {
+    border: 0.1vw solid white;
+    font-size: 1vw;
+    padding: 0.5vw 0.8vw;
+    border-radius: 50%;
+    font-family: "Hindi", sans-serif;
+    color: white;
+}
+
+#language input:checked + span {
+    background: #fff;
+    color: black;
+    border-color: black;
+}
+
+/* ── Page navigation — fixed, right edge, outside canvas ─── */
+.pages {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+    z-index: 999999;
+}
+
+.pages .page {
+    position: relative;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 1vw;
+    width: 13vw;
+    height: 3.5vw;
+    background-color: #bdbdbd;
+    font-size: 1.5vw;
+    padding: 0 0.2vw;
+    border-top-right-radius: 5vw;
+    border-bottom-right-radius: 5vw;
+    text-decoration: none;
+    transform: translateX(-9.5vw);
+    transition: transform 0.4s ease-in;
+}
+
+.pages .page:hover {
+    transform: translateX(0) !important;
+}
+
+.pages .page .num {
+    width: 3vw;
+    height: 3vw;
+    background-color: #B82A3D;
+    border-radius: 50%;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: 1.2vw;
+}
+
+.pages .page .text {
+    width: 60%;
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 0.75vw;
+    color: #4D4D4D;
+    line-height: 1.3;
+}

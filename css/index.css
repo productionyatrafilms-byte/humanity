@@ -1,0 +1,351 @@
+/* =====================================================
+   index.css — Splash + Main Menu
+   Canvas: 1920 × 1080 px
+   ===================================================== */
+
+/* ── Card shape entrance animations — Frame 5 ───────── */
+@keyframes slideFromTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-80px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slideFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-320px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes slideFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(320px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes fadeInCard {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.anim-slide-top {
+  animation: slideFromTop 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+.anim-slide-left {
+  animation: slideFromLeft 0.5s ease-out 0.15s both;
+}
+.anim-slide-right {
+  animation: slideFromRight 0.5s ease-out 0.15s both;
+}
+.anim-fade-text {
+  animation: fadeInCard 0.4s ease-out 0.55s both;
+}
+
+/* ── Frame 5 letters — fall-in entrance ─────────────── */
+@keyframes pushDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-120px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-animate {
+  animation: pushDown 0.55s ease-out forwards;
+}
+
+/* ── Frame visibility ─────────────────────────────── */
+#frame2,
+#frame5 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+
+#frame5 {
+  display: none;
+}
+
+/* ── Downarrow button ─────────────────────────────── */
+#downarrow-btn {
+  position: absolute;
+  left: 50%;
+  top: 181px;
+  width: 50px;
+  height: 50px;
+  transform: translateX(-50%);
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.3s ease;
+}
+
+#downarrow-btn:hover {
+  transform: translateX(-50%) scale(1.15);
+}
+
+/* ── HUMANITY letters — shared ────────────────────── */
+.humanity-letter {
+  position: absolute;
+  object-fit: contain;
+  object-position: top;
+  filter: drop-shadow(0px 4px 2px rgba(0, 0, 0, 0.25));
+}
+
+/* Piano hover — Frame 2 only */
+/* Wrapper is the stable hit-zone; only the img moves */
+#frame2 .letter-wrap {
+  position: absolute;
+  cursor: pointer;
+  overflow: visible;
+}
+
+#frame2 .letter-wrap .humanity-letter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  transition:
+    transform 0.1s ease-in,
+    filter 0.1s ease-in;
+}
+
+#frame2 .letter-wrap:hover .humanity-letter {
+  transform: translateY(150px);
+  filter: drop-shadow(0px 10px 6px rgba(0, 0, 0, 0.45));
+  transition:
+    transform 0.08s ease-in,
+    filter 0.08s ease-in;
+}
+
+#frame2 .letter-wrap:not(:hover) .humanity-letter {
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.25s ease-out;
+}
+
+/* ── Frame 5 letter hover — light push down ─────────── */
+#frame5 .letter-wrap {
+  position: absolute;
+  cursor: pointer;
+  overflow: visible;
+}
+
+#frame5 .letter-wrap .humanity-letter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  transition:
+    transform 0.1s ease-in,
+    filter 0.1s ease-in;
+}
+
+#frame5 .letter-wrap:hover .humanity-letter {
+  transform: translateY(55px);
+  filter: drop-shadow(0px 8px 5px rgba(0, 0, 0, 0.4));
+  transition:
+    transform 0.08s ease-in,
+    filter 0.08s ease-in;
+}
+
+#frame5 .letter-wrap:not(:hover) .humanity-letter {
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.25s ease-out;
+}
+
+/* ── Card containers — Frame 5 ────────────────────── */
+.card-area {
+  position: absolute;
+  cursor: pointer;
+  z-index: 4;
+}
+
+.card-shape {
+  transition: transform 0.25s ease;
+}
+
+/* Preserve rotation + scale up on hover.
+   !important needed to beat inline style="transform:rotate(...)" */
+#card-result:hover .card-shape {
+  transform: rotate(-6.02deg) scale(1.08) !important;
+}
+
+#card-practice:hover .card-shape {
+  transform: rotate(-10.7deg) scale(1.08) !important;
+}
+
+/* Oval — hover via card-whatis click zone (adjacent sibling).
+   !important needed to beat animation-fill-mode forwards lock */
+#ellipse26 {
+  transition: transform 0.25s ease;
+}
+
+#card-whatis:hover + #ellipse26 {
+  transform: scale(1.08) !important;
+}
+
+/* Card 1 "What is Humanity?" — upper-center click zone */
+#card-whatis {
+  left: 629px;
+  top: 46px;
+  width: 504px;
+  height: 343px;
+}
+
+/* Card 2 "What is the result?" — lower-left */
+#card-result {
+  left: 510px;
+  top: 303px;
+  width: 365px;
+  height: 369px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card 3 "How can we practice?" — right */
+#card-practice {
+  left: 818px;
+  top: 252px;
+  width: 557px;
+  height: 557px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Card label ellipses ─────────────────────────── */
+#ellipse26,
+#ellipse27 {
+  position: absolute;
+  pointer-events: none;
+}
+
+#ellipse26 {
+  left: 678.5px;
+  top: 61px;
+  width: 452px;
+  height: 226px;
+  z-index: 3;
+}
+
+#ellipse27 {
+  left: 677.95px;
+  top: 87.2px;
+  width: 453px;
+  height: 225px;
+  z-index: 3;
+}
+
+/* ── Card text labels ────────────────────────────── */
+.card-text {
+  position: absolute;
+  font-family: "Lilita One", "Lilita_One:Regular", sans-serif;
+  text-align: center;
+  line-height: 1.02;
+  pointer-events: none;
+  z-index: 5;
+  word-break: break-word;
+}
+
+/* Hindi / Gujarati spans — use script-correct fonts */
+.card-text .hindi {
+  font-family: "Hind", sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.card-text .gujrati {
+  font-family: "Noto Sans Gujarati", sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Triangle card — Hindi & Gujarati are longer; scale down to stay inside shape */
+#text-practice .hindi,
+#text-practice .gujrati {
+  font-size: 28px;
+}
+
+/* Result cloud card — also trim non-English to stay inside cloud shape */
+#text-result .hindi,
+#text-result .gujrati {
+  font-size: 40px;
+}
+
+#text-whatis {
+  left: 770.88px;
+  top: 117px;
+  width: 265px;
+  height: 114px;
+  font-size: 55px;
+  color: #ffffff;
+  transform: rotate(-0.42deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#text-result {
+  left: 692.5px;
+  top: 487px;
+  width: 272px;
+  transform: translateX(-50%) translateY(-50%) rotate(-4.22deg);
+  font-size: 46px;
+  color: #ff3c00;
+}
+
+#text-practice {
+  left: 1067.13px;
+  top: 525px;
+  width: 248px;
+  transform: translateX(-50%) translateY(-50%) rotate(-20.87deg);
+  font-size: 34px;
+  color: #ffffff;
+}
+
+/* ── Back button — fixed, outside canvas ─────────── */
+#back-btn {
+  position: fixed;
+  left: 2.6vw;
+  top: 3.98vh;
+  width: 2.69vw;
+  height: 4.78vh;
+  object-fit: contain;
+  cursor: pointer;
+  z-index: 10;
+  display: none;
+}
+
+/* ── Language switcher override for Frame 5 position ─ */
+#langSelect {
+  display: none;
+}

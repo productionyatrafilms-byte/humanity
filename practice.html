@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How can we practice Humanity?</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/practice.css" />
+  </head>
+
+  <body id="body">
+    <div class="page-wrap">
+      <!-- Language switcher — fixed, outside canvas -->
+      <div id="langSelect">
+        <div id="language">
+          <label
+            ><input
+              type="radio"
+              onclick="val('English')"
+              name="lang"
+              id="en"
+              value="English"
+              checked
+            /><span>E</span></label
+          >
+          <label
+            ><input
+              type="radio"
+              onclick="val('Hindi')"
+              name="lang"
+              id="hi"
+              value="Hindi"
+            />
+            <span>H</span></label
+          >
+          <label
+            ><input
+              type="radio"
+              onclick="val('Gujrati')"
+              name="lang"
+              id="gu"
+              value="Gujrati"
+            /><span>G</span></label
+          >
+        </div>
+      </div>
+
+      <!-- Background — fixed, full-screen, outside canvas -->
+      <img src="./assets/images/bg3.png" id="bg3" alt="" class="practice-bg" />
+
+      <!-- Page navigation — fixed, outside canvas, left edge -->
+      <div class="pages">
+        <a class="page page-1" href="./define.html">
+          <div class="num">1</div>
+          <div class="text"></div>
+        </a>
+        <a class="page page-2" href="./result.html">
+          <div class="num">2</div>
+          <div class="text"></div>
+        </a>
+        <a class="page page-3 active" href="./practice.html">
+          <div class="num">3</div>
+          <div class="text"></div>
+        </a>
+      </div>
+
+      <!-- Sizing wrapper -->
+      <div id="sizing-wrapper">
+        <div id="canvas">
+          <!-- ── Circular mask with video + holder image ── -->
+          <div class="circle-mask">
+            <video
+              id="practice-video"
+              class="circle-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              src="./assets/images/p3/01.mp4"
+            ></video>
+            <video
+              id="practice-video-b"
+              class="circle-video circle-video-b"
+              muted
+              loop
+              playsinline
+            ></video>
+          </div>
+
+          <!-- ── Title card ──────────────────────────── -->
+          <div class="practice-titlecard-box">
+            <img
+              src="./assets/images/pointer.png"
+              alt=""
+              class="practice-pointer-img"
+            />
+            <div class="practice-titlecard-inner"><span id="title-card-text"></span></div>
+          </div>
+
+          <!-- ── Slide text area ─────────────────────── -->
+          <!-- canvas x=1126, y=455, w=697 -->
+          <div class="slide-text-area">
+            <p class="slide-text" id="slide-text"></p>
+            <p class="slide-text" id="slide-text-b"></p>
+          </div>
+
+          <!-- ── Watch Video button (slides 1–5 only) ── -->
+          <!-- canvas x=1666, y=701, w=157, h=49 -->
+          <img
+            src="./assets/images/watch video.png"
+            alt="Watch Video"
+            class="watch-video-btn hidden"
+            id="watch-video-btn"
+          />
+
+          <!-- ── HUMANITY letters (bottom right) ─────── -->
+          <div
+            class="letter-wrap"
+            style="left: 1095px; top: 838px; width: 94px; height: 424px"
+          >
+            <img
+              src="./assets/images/h.png"
+              alt="H"
+              class="humanity-letter-practice"
+            />
+          </div>
+          <div
+            class="letter-wrap"
+            style="left: 1196px; top: 838px; width: 84px; height: 461px"
+          >
+            <img
+              src="./assets/images/u.png"
+              alt="U"
+              class="humanity-letter-practice"
+            />
+          </div>
+          <div
+            class="letter-wrap"
+            style="left: 1285px; top: 836px; width: 139px; height: 462px"
+          >
+            <img
+              src="./assets/images/m.png"
+              alt="M"
+              class="humanity-letter-practice"
+            />
+          </div>
+          <div
+            class="letter-wrap"
+            style="left: 1430px; top: 838px; width: 85px; height: 461px"
+          >
+            <img
+              src="./assets/images/a.png"
+              alt="A"
+              class="humanity-letter-practice"
+            />
+          </div>
+          <div
+            class="letter-wrap"
+            style="left: 1521px; top: 838px; width: 85px; height: 461px"
+          >
+            <img
+              src="./assets/images/n.png"
+              alt="N"
+              class="humanity-letter-practice"
+            />
+          </div>
+          <div
+            class="letter-wrap"
+            style="left: 1606px; top: 796px; width: 40px; height: 503px"
+          >
+            <img
+              src="./assets/images/i.png"
+              alt="I"
+              class="humanity-letter-practice"
+            />
+          </div>
+          <div
+            class="letter-wrap"
+            style="left: 1646px; top: 843px; width: 86px; height: 455px"
+          >
+            <img
+              src="./assets/images/t.png"
+              alt="T"
+              class="humanity-letter-practice"
+            />
+          </div>
+          <div
+            class="letter-wrap"
+            style="left: 1738px; top: 803px; width: 84px; height: 496px"
+          >
+            <img
+              src="./assets/images/y.png"
+              alt="Y"
+              class="humanity-letter-practice"
+            />
+          </div>
+
+          <!-- ── Bottom pagination ───────────────────── -->
+          <!-- Group 1321314376 at canvas x=250, y=959, w=422, h=52 -->
+          <div class="bottom-nav">
+            <!-- Prev button -->
+            <img
+              src="./assets/images/prev.png"
+              alt="Prev"
+              class="nav-arrow-img"
+              id="prev-btn"
+              onclick="prevSlide()"
+            />
+
+            <!-- Dots: 12 slides -->
+            <div class="dots-row">
+              <div class="slide-dot" onclick="goToSlide(0)"></div>
+              <div class="slide-dot" onclick="goToSlide(1)"></div>
+              <div class="slide-dot" onclick="goToSlide(2)"></div>
+              <div class="slide-dot" onclick="goToSlide(3)"></div>
+              <div class="slide-dot" onclick="goToSlide(4)"></div>
+              <div class="slide-dot" onclick="goToSlide(5)"></div>
+              <div class="slide-dot" onclick="goToSlide(6)"></div>
+              <div class="slide-dot" onclick="goToSlide(7)"></div>
+              <div class="slide-dot" onclick="goToSlide(8)"></div>
+              <div class="slide-dot" onclick="goToSlide(9)"></div>
+              <div class="slide-dot" onclick="goToSlide(10)"></div>
+              <div class="slide-dot" onclick="goToSlide(11)"></div>
+            </div>
+
+            <!-- Next button -->
+            <img
+              src="./assets/images/next.png"
+              alt="Next"
+              class="nav-arrow-img"
+              id="next-btn"
+              onclick="nextSlide()"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Home button — fixed, outside canvas -->
+      <img
+        src="./assets/images/home button.png"
+        alt="Home"
+        class="practice-home-btn"
+        onclick="window.location.href = 'index.html'"
+      />
+
+    </div>
+
+    <script src="./js/jquery-3.7.1.js"></script>
+    <script src="./js/data-loader.js"></script>
+    <script src="./js/swiper-bundle.min.js"></script>
+    <script src="./js/custom.js"></script>
+    <script src="./js/practice.js"></script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pranam</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/pranam.css" />
+  </head>
+
+  <body id="body">
+    <div class="page-wrap">
+      <!-- Background — fixed, full-screen -->
+      <img src="./assets/images/bg2.png" alt="" class="pranam-bg" />
+
+      <!-- Back button — fixed, outside canvas -->
+      <img
+        src="./assets/images/backpage.png"
+        alt="Back"
+        class="pranam-back-btn"
+        onclick="goBack()"
+      />
+
+      <!-- Sizing wrapper -->
+      <div id="sizing-wrapper">
+        <div id="canvas">
+          <!-- ── Main card ─────────────────────────── -->
+          <div class="pranam-card">
+            <!-- White circle: title + mascot -->
+            <div class="pranam-circle">
+              <p class="pranam-title">Pranam</p>
+              <img
+                src="./assets/images/mascot.png"
+                alt="Pranam mascot"
+                class="pranam-mascot"
+              />
+            </div>
+
+            <!-- Home button -->
+            <img
+              src="./assets/images/home-btn.png"
+              alt="Home"
+              class="pranam-home-btn"
+              onclick="goHome()"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/pranam.js"></script>
+  </body>
+</html>

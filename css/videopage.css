@@ -1,0 +1,93 @@
+/* ═══════════════════════════════════════════════════════
+   videopage.css — Full-screen video player page
+   Canvas: 1920×1080px. All values inside #canvas are px.
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Background ──────────────────────────────────────── */
+.video-page-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Dark colour overlay (#591313, multiply) ─────────── */
+.video-dark-overlay {
+  position: fixed;
+  inset: 0;
+  background: #591313;
+  mix-blend-mode: multiply;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ── Ensure canvas sits above the overlay ────────────── */
+#sizing-wrapper {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Video player container ──────────────────────────── */
+.video-player-container {
+  position: absolute;
+  left: 289px;
+  top: 169px;
+  width: 1342px;
+  height: 772px;
+  border-radius: 16px;
+  overflow: hidden;
+  z-index: 2;
+  background: #000;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.7);
+}
+
+.video-poster {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+  transition: opacity 0.4s ease;
+}
+
+.video-poster.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#main-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 2;
+}
+
+/* ── Close button ────────────────────────────────────── */
+.video-close-btn {
+  position: absolute;
+  left: 1679px;
+  top: 97px;
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  z-index: 4;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.video-close-btn:hover {
+  transform: scale(1.12);
+  opacity: 0.85;
+}

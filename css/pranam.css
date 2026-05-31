@@ -1,0 +1,104 @@
+/* ═══════════════════════════════════════════════════════
+   pranam.css — Pranam page
+   Canvas: 1920×1080px. All values inside #canvas are px.
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Background ──────────────────────────────────────── */
+.pranam-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Back button (fixed, outside canvas) ─────────────── */
+.pranam-back-btn {
+  position: fixed;
+  left: 2vw;
+  top: 2.5vh;
+  width: 9vw;
+  height: auto;
+  object-fit: contain;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.2s ease;
+}
+
+.pranam-back-btn:hover {
+  transform: scale(1.06);
+}
+
+/* ── Main card ───────────────────────────────────────── */
+.pranam-card {
+  position: absolute;
+  left: 540px;
+  top: 160px;
+  width: 740px;
+  height: 680px;
+  border-radius: 52px;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #f5b8b8 0%,
+    #e04060 45%,
+    #b82030 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 44px 60px 52px;
+  z-index: 2;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* ── White circle ────────────────────────────────────── */
+.pranam-circle {
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: #fff;
+  border: 14px solid #9e1c2e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 30px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* ── Pranam title inside circle ──────────────────────── */
+.pranam-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 54px;
+  font-weight: 800;
+  color: #7a1425;
+  text-align: center;
+  line-height: 1.1;
+  margin: 0 0 10px;
+  flex-shrink: 0;
+}
+
+/* ── Mascot image ────────────────────────────────────── */
+.pranam-mascot {
+  width: 88%;
+  object-fit: contain;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── Home button ─────────────────────────────────────── */
+.pranam-home-btn {
+  width: 280px;
+  object-fit: contain;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.pranam-home-btn:hover {
+  transform: scale(1.07);
+}
