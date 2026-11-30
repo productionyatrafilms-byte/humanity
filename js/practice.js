@@ -68,12 +68,20 @@ function updateNavLabels(lk) {
     });
 }
 
+// ── Pranam arrow: only on the last slide ──────────────────
+function updatePranamArrow() {
+    var arrow = document.getElementById("pranam-arrow");
+    var isLast = currentSlide === SLIDES.length - 1;
+    if (arrow) arrow.classList.toggle("show", isLast);
+    document.body.classList.toggle("practice-last", isLast);
+}
+
 // ── Watch Video button ────────────────────────────────────
 watchBtn.addEventListener("click", function () {
     var slide = SLIDES[currentSlide];
     sessionStorage.setItem("watchVideoSrc",  slide.watchVideoSrc || slide.video);
     sessionStorage.setItem("watchVideoFrom", "practice.html");
-    window.location.href = "videopage.html";
+    SiteSound.nav("videopage.html", "topic");
 });
 
 // ── Language helper ───────────────────────────────────────
@@ -100,6 +108,7 @@ function goToSlide(idx, dir) {
     var DUR    = "0.38s ease";
 
     // Prepare incoming slot off-screen
+    inVid.preload = "auto";
     inVid.src = slide.video;
     inVid.load();
     inTxt.textContent = getSlideText(slide);
@@ -127,6 +136,7 @@ function goToSlide(idx, dir) {
     inVid.play().catch(function () {});
 
     currentSlide = idx;
+    updatePranamArrow();
     activeSlot   = inSlot;
 
     if (slide.watchVideo) {
@@ -153,7 +163,7 @@ function goToSlide(idx, dir) {
 function prevSlide() { goToSlide(currentSlide - 1, -1); }
 function nextSlide() {
     if (currentSlide >= SLIDES.length - 1) {
-        window.location.href = "pranam.html";
+        SiteSound.nav("pranam.html", "swiper");
     } else {
         goToSlide(currentSlide + 1, 1);
     }
@@ -178,6 +188,7 @@ function val(selectedLang) {
     textEls[activeSlot].textContent = SLIDES[currentSlide][lk];
     titleText.innerHTML = PAGE_DATA.titleCard[lk].replace(/\n/g, "<br>");
     updateNavLabels(lk);
+    document.getElementById("pranam-arrow-text").textContent = window.APP_DATA.pranam.title[lk];
 }
 
 // ── Init ─────────────────────────────────────────────────
@@ -187,6 +198,7 @@ function val(selectedLang) {
 
     var slide = SLIDES[0];
 
+    videoEls[0].preload = "auto";
     videoEls[0].src = slide.video;
     videoEls[0].play().catch(function () {});
     videoEls[0].style.transform = "translateX(0)";

@@ -81,7 +81,7 @@ watchBtn.addEventListener("click", function () {
     sessionStorage.setItem("watchVideoSrc",    "assets/images/p2/result-external.mp4");
     sessionStorage.setItem("watchVideoPoster", "assets/images/sample" + (currentSlide + 1) + ".png");
     sessionStorage.setItem("watchVideoFrom",   "result.html");
-    window.location.href = "videopage.html";
+    SiteSound.nav("videopage.html", "topic");
 });
 
 // ── Language helpers ──────────────────────────────────────
@@ -107,6 +107,7 @@ function goToSlide(idx, dir) {
     var exitX  = direction === 1 ? "-100%" : "100%";
     var DUR    = "0.38s ease";
 
+    inVid.preload = "auto";
     inVid.src = slide.video;
     inVid.load();
     inTxt.textContent = getSlideText(slide);
@@ -183,6 +184,7 @@ function val(selectedLang) {
 
     var slide = SLIDES[0];
 
+    videoEls[0].preload = "auto";
     videoEls[0].src = slide.video;
     videoEls[0].style.transform = "translateX(0)";
     textEls[0].textContent = getSlideText(slide);

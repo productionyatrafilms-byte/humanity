@@ -107,9 +107,9 @@
 }
 
 .result-titlecard-inner span {
-  font-family: "Poppins", sans-serif;
-  font-size: 26px;
-  font-weight: 700;
+  font-family: var(--font);
+  font-size: 36px;
+  font-weight: 800;
   color: #fff;
   text-align: center;
   line-height: 1.35;
@@ -149,9 +149,9 @@
 }
 
 .practice-titlecard-inner span {
-  font-family: "Poppins", sans-serif;
-  font-size: 26px;
-  font-weight: 700;
+  font-family: var(--font);
+  font-size: 36px;
+  font-weight: 800;
   color: #fff;
   text-align: center;
   line-height: 1.35;
@@ -165,10 +165,10 @@
 /* ── Slide text area ─────────────────────────────────── */
 .slide-text-area {
   position: absolute;
-  left: 1126px;
-  top: 455px;
-  width: 697px;
-  height: 270px;
+  left: 1100px;
+  top: 440px;
+  width: 745px;
+  height: 318px;
   z-index: 3;
   overflow: hidden;
 }
@@ -178,9 +178,9 @@
   top: 0;
   left: 0;
   width: 100%;
-  font-family: "Poppins", sans-serif;
-  font-size: 28px;
-  font-weight: 700;
+  font-family: var(--font);
+  font-size: 36px;
+  font-weight: 800;
   color: #fff;
   text-align: center;
   text-transform: uppercase;
@@ -193,8 +193,8 @@
 /* ── Watch Video button ──────────────────────────────── */
 .watch-video-btn {
   position: absolute;
-  left: 1666px;
-  top: 701px;
+  left: 1722px;
+  top: 758px;
   width: 157px;
   height: 49px;
   object-fit: contain;
@@ -349,10 +349,17 @@
 
 #language label span {
   border: 0.1vw solid white;
-  font-size: 1vw;
-  padding: 0.5vw 0.8vw;
+  font-size: 1.1vw;
+  width: 2.2vw;
+  height: 2.2vw;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
   border-radius: 50%;
-  font-family: "Hindi", sans-serif;
+  font-family: 'Baloo', sans-serif; /* the language buttons always use Baloo */
   color: white;
 }
 
@@ -369,4 +376,74 @@
 
 .fade-in {
   opacity: 1;
+}
+
+/* ── Pranam arrow (arowAsset.png with "Pranam" on it): last slide only, just left of the HUMANITY letters ── */
+.pranam-arrow {
+  position: absolute;
+  left: 1692px;
+  top: 848px;
+  width: 200px;
+  cursor: pointer;
+  z-index: 6;
+  line-height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(30px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.pranam-arrow img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pranam-arrow span {
+  position: absolute;
+  left: 46%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font);
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.pranam-arrow.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+  animation: pranamArrowNudge 1.4s ease-in-out 0.6s infinite;
+}
+
+.pranam-arrow:hover {
+  filter: brightness(1.1);
+}
+
+@keyframes pranamArrowNudge {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(12px); }
+}
+
+/* ── Last slide: the next arrow goes away, and the HUMANITY letters slide left to make room
+      for the Pranam arrow on their right (so it fits inside the page at any window shape) ── */
+body.practice-last #next-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-arrow-img {
+  transition: opacity 0.3s ease;
+}
+
+.letter-wrap {
+  transition: transform 0.5s ease;
+}
+
+body.practice-last .letter-wrap {
+  transform: translateX(-150px);
 }

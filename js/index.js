@@ -184,11 +184,11 @@ function val(selectedLang) {
 document.getElementById("downarrow-btn").onclick = showFrame5;
 document.getElementById("back-btn").onclick = showFrame2;
 document.getElementById("card-whatis").onclick = function () {
-    window.location.href = "define.html";
+    SiteSound.nav("define.html", "topic");
 };
 document.getElementById("card-result").onclick = function () {
-    window.location.href = "result.html";
+    SiteSound.nav("result.html", "topic");
 };
 document.getElementById("card-practice").onclick = function () {
-    window.location.href = "practice.html";
+    SiteSound.nav("practice.html", "topic");
 };

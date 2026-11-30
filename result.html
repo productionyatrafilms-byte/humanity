@@ -71,6 +71,7 @@
             <video
               id="result-video"
               class="circle-video"
+              preload="auto"
               autoplay
               muted
               loop
@@ -80,6 +81,7 @@
             <video
               id="result-video-b"
               class="circle-video"
+              preload="none"
               muted
               loop
               playsinline
@@ -189,11 +191,13 @@
         src="./assets/images/home button.png"
         alt="Home"
         class="practice-home-btn"
-        onclick="window.location.href = 'index.html'"
+        onclick="SiteSound.nav('index.html', 'pop')"
       />
     </div>
 
     <script src="./js/jquery-3.7.1.js"></script>
+    <script src="./js/sound.js"></script>
+    <script src="./js/data.js"></script>
     <script src="./js/data-loader.js"></script>
     <script src="./js/custom.js"></script>
     <script src="./js/result.js"></script>

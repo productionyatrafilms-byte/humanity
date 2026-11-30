@@ -1,4 +1,9 @@
-{
+// All the page text (English, Hindi, Gujarati). Pages read it as window.APP_DATA.
+window.APP_DATA = {
+  "pranam": {
+    "title": { "en": "Pranam", "hi": "प्रणाम", "gj": "પ્રણામ" },
+    "home":  { "en": "Home",   "hi": "होम",   "gj": "હોમ" }
+  },
   "nav": {
     "whatis": {
       "en": "What is Humanity?",
@@ -167,4 +172,4 @@
       }
     ]
   }
-}
+};

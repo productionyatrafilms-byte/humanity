@@ -1,6 +1,8 @@
 /* ═══════════════════════════════════════════════════════
-   pranam.css — Pranam page
+   pranam.css — Pranam page (same layout idea as the What is Samayik page)
    Canvas: 1920×1080px. All values inside #canvas are px.
+   A red card (pranam-img.png) with a white circle and ring, a rounded video box
+   inside the circle, the title on the card above it, and the Home pill below.
    ═══════════════════════════════════════════════════════ */
 
 /* ── Background ──────────────────────────────────────── */
@@ -19,7 +21,7 @@
   position: fixed;
   left: 2vw;
   top: 2.5vh;
-  width: 9vw;
+  width: 3.6vw;
   height: auto;
   object-fit: contain;
   cursor: pointer;
@@ -31,74 +33,108 @@
   transform: scale(1.06);
 }
 
-/* ── Main card ───────────────────────────────────────── */
+/* ── The red card ────────────────────────────────────── */
 .pranam-card {
   position: absolute;
-  left: 540px;
+  left: 593px;
   top: 160px;
-  width: 740px;
-  height: 680px;
-  border-radius: 52px;
-  background: radial-gradient(
-    ellipse at 50% 40%,
-    #f5b8b8 0%,
-    #e04060 45%,
-    #b82030 100%
-  );
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 44px 60px 52px;
+  width: 734px;
+  height: 744px;
   z-index: 2;
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45);
+  transform: scale(1.12); /* the whole card (frame, circle, video, title, Home) a little bigger */
+  transform-origin: 50% 50%;
 }
 
-/* ── White circle ────────────────────────────────────── */
+.pranam-card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Title on the card, above the circle ─────────────── */
+.pranam-title {
+  position: absolute;
+  left: 50%;
+  top: 62px;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  font-family: var(--font);
+  font-size: 68px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  white-space: nowrap;
+  text-align: center;
+  z-index: 4;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* ── White circle with its ring ──────────────────────── */
 .pranam-circle {
-  width: 600px;
-  height: 600px;
+  position: absolute;
+  left: 50%;
+  top: 392px;
+  width: 560px;
+  height: 560px;
+  transform: translate(-50%, -50%);
   border-radius: 50%;
   background: #fff;
+  box-sizing: border-box;
   border: 14px solid #9e1c2e;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding-top: 30px;
-  overflow: hidden;
-  flex-shrink: 0;
+  box-shadow: inset 0 4px 22px rgba(0, 0, 0, 0.25);
+  overflow: hidden; /* the video is cut to the circle */
+  z-index: 3;
 }
 
-/* ── Pranam title inside circle ──────────────────────── */
-.pranam-title {
-  font-family: "Poppins", sans-serif;
-  font-size: 54px;
-  font-weight: 800;
-  color: #7a1425;
-  text-align: center;
-  line-height: 1.1;
-  margin: 0 0 10px;
-  flex-shrink: 0;
+/* ── Video: rounded box (415:464) in the circle ──────── */
+.pranam-video {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 390px;
+  aspect-ratio: 415 / 464;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  border-radius: 80px;
+  background: #fff;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%), linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%), linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%);
+  mask-composite: intersect;
 }
 
-/* ── Mascot image ────────────────────────────────────── */
-.pranam-mascot {
-  width: 88%;
-  object-fit: contain;
-  flex: 1;
-  min-height: 0;
-}
-
-/* ── Home button ─────────────────────────────────────── */
+/* ── Home pill, hanging over the bottom of the card ──── */
 .pranam-home-btn {
-  width: 280px;
-  object-fit: contain;
+  position: absolute;
+  left: 50%;
+  top: 666px;
+  width: 288px;
+  transform: translateX(-50%);
   cursor: pointer;
-  flex-shrink: 0;
+  z-index: 5;
   transition: transform 0.2s ease;
 }
 
 .pranam-home-btn:hover {
-  transform: scale(1.07);
+  transform: translateX(-50%) scale(1.07);
+}
+
+.pranam-home-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pranam-home-btn span {
+  position: absolute;
+  left: 60%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
 }

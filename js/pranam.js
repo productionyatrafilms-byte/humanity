@@ -40,12 +40,37 @@ const CANVAS_H = 1080;
 // ── Navigation ───────────────────────────────────────────
 function goBack() {
     if (document.referrer) {
-        window.location.href = document.referrer;
+        SiteSound.nav(document.referrer, "pop");
     } else {
         window.history.back();
     }
 }
 
 function goHome() {
+    // no sound on the Home button of this page
     window.location.href = "index.html";
 }
+
+// ── Language switch ──────────────────────────────────────
+function val(selectedLang) {
+    sessionStorage.setItem("lang", selectedLang);
+
+    var en = document.getElementById("en");
+    var hi = document.getElementById("hi");
+    var gu = document.getElementById("gu");
+    if (en) {
+        en.checked = (selectedLang === "English");
+        hi.checked = (selectedLang === "Hindi");
+        gu.checked = (selectedLang === "Gujrati");
+    }
+
+    var lk = window.getLangKey(selectedLang);
+    var d = window.APP_DATA.pranam;
+    document.getElementById("pranam-title").textContent     = d.title[lk];
+    document.getElementById("pranam-home-text").textContent = d.home[lk];
+}
+
+// ── Init lang ────────────────────────────────────────────
+(function () {
+    val(sessionStorage.getItem("lang") || "English");
+})();

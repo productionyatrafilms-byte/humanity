@@ -44,9 +44,9 @@ function closePage() {
 
     var from = sessionStorage.getItem("watchVideoFrom");
     if (from) {
-        window.location.href = from;
+        SiteSound.nav(from, "pop");
     } else if (document.referrer) {
-        window.location.href = document.referrer;
+        SiteSound.nav(document.referrer, "pop");
     } else {
         window.history.back();
     }
@@ -64,6 +64,7 @@ function closePage() {
     posterImg.src = poster;
 
     if (src) {
+        video.preload = "auto";
         video.src = src;
         video.load();
 

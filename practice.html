@@ -72,6 +72,7 @@
             <video
               id="practice-video"
               class="circle-video"
+              preload="auto"
               autoplay
               muted
               loop
@@ -81,6 +82,7 @@
             <video
               id="practice-video-b"
               class="circle-video circle-video-b"
+              preload="none"
               muted
               loop
               playsinline
@@ -112,6 +114,16 @@
             class="watch-video-btn hidden"
             id="watch-video-btn"
           />
+
+          <!-- ── Pranam arrow: shows on the last slide, next to the HUMANITY letters ── -->
+          <div
+            class="pranam-arrow"
+            id="pranam-arrow"
+            onclick="SiteSound.nav('pranam.html', 'swiper')"
+          >
+            <img src="./assets/images/arowAsset.png" alt="" />
+            <span id="pranam-arrow-text">Pranam</span>
+          </div>
 
           <!-- ── HUMANITY letters (bottom right) ─────── -->
           <div
@@ -240,12 +252,14 @@
         src="./assets/images/home button.png"
         alt="Home"
         class="practice-home-btn"
-        onclick="window.location.href = 'index.html'"
+        onclick="SiteSound.nav('index.html', 'pop')"
       />
 
     </div>
 
     <script src="./js/jquery-3.7.1.js"></script>
+    <script src="./js/sound.js"></script>
+    <script src="./js/data.js"></script>
     <script src="./js/data-loader.js"></script>
     <script src="./js/swiper-bundle.min.js"></script>
     <script src="./js/custom.js"></script>

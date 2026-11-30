@@ -82,7 +82,7 @@ watchBtn.addEventListener("click", function () {
     sessionStorage.setItem("watchVideoSrc",    "assets/images/p1/what-external.mp4");
     sessionStorage.setItem("watchVideoPoster", "assets/images/sample1.png");
     sessionStorage.setItem("watchVideoFrom",   "define.html");
-    window.location.href = "videopage.html";
+    SiteSound.nav("videopage.html", "topic");
 });
 
 // ── Init ─────────────────────────────────────────────────
@@ -91,6 +91,7 @@ watchBtn.addEventListener("click", function () {
     val(savedLang);
 
     var video = document.getElementById("define-video");
+    video.preload = "auto";
     video.src = SLIDE.video;
     video.load();
     video.play().catch(function () {});

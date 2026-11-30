@@ -1,4 +1,45 @@
-@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;600;700;800&family=Hind:wght@600&family=Noto+Sans+Gujarati:wght@600&display=swap');
+/* Fonts (local): Baloo for English, ITF Devanagari for Hindi, Noto Sans Gujarati for Gujarati.
+   The language buttons always use Baloo. The font in use follows data-lang on <body>. */
+@font-face {
+  font-family: 'Baloo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../fonts/Baloo2-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'ITFDevanagari';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/ITFDevanagari.ttc') format('truetype');
+}
+
+@font-face {
+  font-family: 'NotoSansGujarati';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/NotoSansGujarati-Regular.ttf') format('truetype');
+}
+
+:root {
+  --font: 'Baloo', sans-serif;
+}
+
+body[data-lang="hi"] {
+  --font: 'ITFDevanagari', 'Baloo', sans-serif;
+}
+
+body[data-lang="gu"] {
+  --font: 'NotoSansGujarati', 'Baloo', sans-serif;
+}
+
+body {
+  font-family: var(--font);
+}
+
 
 * {
     margin: 0;
@@ -12,7 +53,7 @@ html, body {
 }
 
 body {
-    font-family: Poppins;
+    font-family: var(--font);
     background: #000;
 }
 
@@ -85,10 +126,17 @@ body {
 
 #language label span {
     border: 0.1vw solid white;
-    font-size: 1vw;
-    padding: 0.5vw 0.8vw;
+    font-size: 1.1vw;
+    width: 2.2vw;
+    height: 2.2vw;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
     border-radius: 50%;
-    font-family: "Hindi", sans-serif;
+    font-family: 'Baloo', sans-serif; /* the language buttons always use Baloo */
     color: white;
 }
 
@@ -137,7 +185,7 @@ body {
     height: 3vw;
     background-color: #B82A3D;
     border-radius: 50%;
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font);
     font-weight: 700;
     color: #ffffff;
     display: flex;
@@ -150,7 +198,7 @@ body {
 .pages .page .text {
     width: 60%;
     text-align: center;
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font);
     font-weight: 700;
     font-size: 0.75vw;
     color: #4D4D4D;
