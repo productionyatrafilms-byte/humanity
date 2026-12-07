@@ -85,7 +85,7 @@ window.APP_DATA = {
     },
     "slides": [
       {
-        "video": "assets/images/p3/01.mp4",
+        "video": "assets/images/p3/1.mp4",
         "en": "Smile and Say Hello: Greet people with a friendly smile and a “Pranam” or “Jai Jinendra”. It makes them feel happy and shows that you care.",
         "hi": "मुस्कान दें और अभिवादन करे:- लोगो का स्वागत मित्रतापूर्ण मुस्कान और ‘प्रणाम’ या ‘जय जिनेन्द्र’ कहकर करें ।",
         "gj": "સ્મિત કરો અને અભિવાદન કરો : મૈત્રીપૂર્ણ સ્મિત સાથે લોકોનું સ્વાગત કરો અને \"પ્રણામ\" અથવા \"જય જિનેન્દ્ર\" કહો. જે તેમને ખુશ કરે છે અને તમારી કાળજી બતાવે છે.",

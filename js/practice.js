@@ -135,6 +135,9 @@ function goToSlide(idx, dir) {
 
     inVid.play().catch(function () {});
 
+    // Only the active video preloads; the one sliding out goes to none
+    setTimeout(function () { outVid.preload = "none"; }, 400);
+
     currentSlide = idx;
     updatePranamArrow();
     activeSlot   = inSlot;

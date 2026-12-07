@@ -67,7 +67,7 @@ CANVAS_H = 1080
 ## Slide Data
 | Slide | Video | Text (English) |
 |-------|-------|----------------|
-| 0 | p3/01.mp4 | Smile and Say Hello: Greet people with a friendly smile and a "Pranam" or "Jai Jinendra". It makes them feel happy and shows that you care. |
+| 0 | p3/1.mp4 | Smile and Say Hello: Greet people with a friendly smile and a "Pranam" or "Jai Jinendra". It makes them feel happy and shows that you care. |
 | 1 | p3/2.mp4  | Share and Help: Share your toys, snacks, or even a kind word. If someone, who has nothing needs help, lend your hand to them. You can also donate your toys to someone. |
 | 2 | p3/3.mp4  | Engage with Everyone: Play and talk with everyone, even those who might be a bit shy. |
 | 3 | p3/4.mp4  | Help the Environment: Keep your surroundings clean. |
