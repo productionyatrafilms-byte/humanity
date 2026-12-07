@@ -10,7 +10,7 @@ const CANVAS_H = 1080;
         const w = window.innerWidth;
         if (w !== lastW) {
             lastW = w;
-            const scale = Math.min(w / CANVAS_W, window.innerHeight / CANVAS_H);
+            const scale = w / CANVAS_W;
             const wrapper = document.getElementById("sizing-wrapper");
             const canvas  = document.getElementById("canvas");
             wrapper.style.width  = CANVAS_W * scale + "px";
@@ -109,6 +109,7 @@ function goToSlide(idx, dir) {
 
     // Prepare incoming slot off-screen
     inVid.preload = "auto";
+    inVid.style.objectFit = slide.fit || "cover";
     inVid.src = slide.video;
     inVid.load();
     inTxt.textContent = getSlideText(slide);
@@ -202,6 +203,7 @@ function val(selectedLang) {
     var slide = SLIDES[0];
 
     videoEls[0].preload = "auto";
+    videoEls[0].style.objectFit = slide.fit || "cover";
     videoEls[0].src = slide.video;
     videoEls[0].play().catch(function () {});
     videoEls[0].style.transform = "translateX(0)";

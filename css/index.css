@@ -334,11 +334,11 @@
 
 /* ── Back button — fixed, outside canvas ─────────── */
 #back-btn {
-  position: fixed;
+  position: absolute;
   left: 2.6vw;
-  top: 3.98vh;
+  top: 2.239vw;
   width: 2.69vw;
-  height: 4.78vh;
+  height: 2.689vw;
   object-fit: contain;
   cursor: pointer;
   z-index: 10;

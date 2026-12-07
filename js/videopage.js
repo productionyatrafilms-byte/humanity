@@ -10,7 +10,7 @@ const CANVAS_H = 1080;
         const w = window.innerWidth;
         if (w !== lastW) {
             lastW = w;
-            const scale = Math.min(w / CANVAS_W, window.innerHeight / CANVAS_H);
+            const scale = w / CANVAS_W;
             const wrapper = document.getElementById("sizing-wrapper");
             const canvas  = document.getElementById("canvas");
             wrapper.style.width  = CANVAS_W * scale + "px";

@@ -5,7 +5,7 @@
 
 /* ── Background ──────────────────────────────────────── */
 .video-page-bg {
-  position: fixed;
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -16,7 +16,7 @@
 
 /* ── Dark colour overlay (#591313, multiply) ─────────── */
 .video-dark-overlay {
-  position: fixed;
+  position: absolute;
   inset: 0;
   background: #591313;
   mix-blend-mode: multiply;

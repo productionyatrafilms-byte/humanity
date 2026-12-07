@@ -7,7 +7,7 @@
 
 /* ── Background ──────────────────────────────────────── */
 .pranam-bg {
-  position: fixed;
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -18,9 +18,9 @@
 
 /* ── Back button (fixed, outside canvas) ─────────────── */
 .pranam-back-btn {
-  position: fixed;
+  position: absolute;
   left: 2vw;
-  top: 2.5vh;
+  top: 1.406vw;
   width: 3.6vw;
   height: auto;
   object-fit: contain;

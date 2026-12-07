@@ -47,21 +47,27 @@ body {
     box-sizing: border-box;
 }
 
-html, body {
+html {
     height: 100%;
-    overflow: hidden;
 }
 
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* Scales with the screen width; the page scrolls only when it is taller than the screen (like who-shouldbe-friend) */
 body {
     font-family: var(--font);
     background: #000;
+    min-height: 100%;
+    overflow: hidden auto;
 }
 
 /* ── Canvas wrapper ───────────────────────────────────────── */
 .page-wrap {
-    width: 100vw;
-    height: 100vh;
-    height: var(--vh, 100vh);
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -80,15 +86,16 @@ body {
     left: 0;
     width: 1920px;
     height: 1080px;
+    overflow: hidden;
 }
 
 /* ── Home / Back button — fixed, outside canvas ───────────── */
 .nav-btn {
-    position: fixed;
+    position: absolute;
     left: 2vw;
-    top: 2.87vh;
+    top: 1.615vw;
     width: 4.95vw;
-    height: 7.69vh;
+    height: 4.325vw;
     object-fit: contain;
     cursor: pointer;
     z-index: 10;
@@ -96,8 +103,8 @@ body {
 
 /* ── Language switcher — fixed, outside canvas ────────────── */
 #langSelect {
-    position: fixed;
-    top: 2vh;
+    position: absolute;
+    top: 1.125vw;
     right: 1.5vw;
     z-index: 999999;
 }
@@ -148,7 +155,7 @@ body {
 
 /* ── Page navigation — fixed, right edge, outside canvas ─── */
 .pages {
-    position: fixed;
+    position: absolute;
     left: 0;
     top: 50%;
     transform: translateY(-50%);
