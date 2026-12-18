@@ -81,8 +81,20 @@ watchBtn.addEventListener("click", function () {
     var slide = SLIDES[currentSlide];
     sessionStorage.setItem("watchVideoSrc",  slide.watchVideoSrc || slide.video);
     sessionStorage.setItem("watchVideoFrom", "practice.html");
+    sessionStorage.setItem("returnSlide", String(currentSlide));   // come back to this slide after closing the video
     SiteSound.nav("videopage.html", "topic");
 });
+
+// ── Heading on its own line ───────────────────────────────
+// "Spend time: Visit ..." -> "Spend time:" / "Visit ..." (text after the first colon starts on the next line)
+function setSlideText(el, text) {
+    el.textContent = "";
+    var m = /^([^:]{1,80}?)\s*:\s*-?\s*([\s\S]+)$/.exec(text || "");
+    if (!m) { el.textContent = text || ""; return; }
+    el.appendChild(document.createTextNode(m[1] + ":"));
+    el.appendChild(document.createElement("br"));
+    el.appendChild(document.createTextNode(m[2]));
+}
 
 // ── Language helper ───────────────────────────────────────
 function getSlideText(slide) {
@@ -112,7 +124,7 @@ function goToSlide(idx, dir) {
     inVid.style.objectFit = slide.fit || "cover";
     inVid.src = slide.video;
     inVid.load();
-    inTxt.textContent = getSlideText(slide);
+    setSlideText(inTxt, getSlideText(slide));
 
     inVid.style.transition = "none";
     inTxt.style.transition = "none";
@@ -189,7 +201,7 @@ function val(selectedLang) {
     }
 
     var lk = window.getLangKey(selectedLang);
-    textEls[activeSlot].textContent = SLIDES[currentSlide][lk];
+    setSlideText(textEls[activeSlot], SLIDES[currentSlide][lk]);
     titleText.innerHTML = PAGE_DATA.titleCard[lk].replace(/\n/g, "<br>");
     updateNavLabels(lk);
     document.getElementById("pranam-arrow-text").textContent = window.APP_DATA.pranam.title[lk];
@@ -197,22 +209,30 @@ function val(selectedLang) {
 
 // ── Init ─────────────────────────────────────────────────
 (function () {
+    // Coming back from the Watch Video page: start on the slide we left, not slide 1
+    var startIdx = parseInt(sessionStorage.getItem("returnSlide"), 10);
+    sessionStorage.removeItem("returnSlide");
+    if (!(startIdx >= 0 && startIdx < SLIDES.length)) startIdx = 0;
+    currentSlide = startIdx;
+
     var savedLang = sessionStorage.getItem("lang") || "English";
     val(savedLang);
 
-    var slide = SLIDES[0];
-
+    var slide = SLIDES[startIdx];
     videoEls[0].preload = "auto";
     videoEls[0].style.objectFit = slide.fit || "cover";
     videoEls[0].src = slide.video;
     videoEls[0].play().catch(function () {});
     videoEls[0].style.transform = "translateX(0)";
-    textEls[0].textContent = getSlideText(slide);
+    setSlideText(textEls[0], getSlideText(slide));
     textEls[0].style.transform = "translateX(0)";
 
     videoEls[1].style.transform = "translateX(100%)";
     textEls[1].style.transform  = "translateX(100%)";
 
-    if (!slide.watchVideo) watchBtn.classList.add("hidden");
-    if (dots.length) dots[0].classList.add("active");
+    if (slide.watchVideo) watchBtn.classList.remove("hidden");
+    else watchBtn.classList.add("hidden");
+    dots.forEach(function (d, i) { d.classList.toggle("active", i === startIdx); });
+    navCircles.forEach(function (c, i) { c.classList.toggle("active", i === startIdx); });
+    updatePranamArrow();
 })();

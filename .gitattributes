@@ -1,3 +1,0 @@
-*.mp4 filter=lfs diff=lfs merge=lfs -text
-assets/images/p3/practice-external-2.mp4 filter=lfs diff=lfs merge=lfs -text
-assets/videos/pranam.mp4 -filter -diff -merge

@@ -81,6 +81,7 @@ watchBtn.addEventListener("click", function () {
     sessionStorage.setItem("watchVideoSrc",    "assets/images/p2/result-external.mp4");
     sessionStorage.setItem("watchVideoPoster", "assets/images/sample" + (currentSlide + 1) + ".png");
     sessionStorage.setItem("watchVideoFrom",   "result.html");
+    sessionStorage.setItem("returnSlide", String(currentSlide));   // come back to this slide after closing the video
     SiteSound.nav("videopage.html", "topic");
 });
 
@@ -182,11 +183,16 @@ function val(selectedLang) {
 
 // ── Init ─────────────────────────────────────────────────
 (function () {
+    // Coming back from the Watch Video page: start on the slide we left, not slide 1
+    var startIdx = parseInt(sessionStorage.getItem("returnSlide"), 10);
+    sessionStorage.removeItem("returnSlide");
+    if (!(startIdx >= 0 && startIdx < SLIDES.length)) startIdx = 0;
+    currentSlide = startIdx;
+
     var savedLang = sessionStorage.getItem("lang") || "English";
     val(savedLang);
 
-    var slide = SLIDES[0];
-
+    var slide = SLIDES[startIdx];
     videoEls[0].preload = "auto";
     videoEls[0].src = slide.video;
     videoEls[0].style.transform = "translateX(0)";
@@ -197,6 +203,7 @@ function val(selectedLang) {
     textEls[1].style.transform  = "translateX(100%)";
 
     if (slide.watchVideo) watchBtn.classList.remove("hidden");
-    if (dots.length) dots[0].classList.add("active");
-    updateArrows(0);
+    else watchBtn.classList.add("hidden");
+    dots.forEach(function (d, i) { d.classList.toggle("active", i === startIdx); });
+    updateArrows(startIdx);
 })();

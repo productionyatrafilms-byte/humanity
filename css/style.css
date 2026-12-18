@@ -1,5 +1,15 @@
 /* Fonts (local): Baloo for English, ITF Devanagari for Hindi, Noto Sans Gujarati for Gujarati.
    The language buttons always use Baloo. The font in use follows data-lang on <body>. */
+/* Same Baloo file declared as a plain Regular (400) face. A 400-800 range stops the browser
+   from making bold, so bold text that uses this family gets the browser's synthetic bold. */
+@font-face {
+  font-family: 'BalooBold';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/Baloo2-Regular.ttf') format('truetype');
+}
+
 @font-face {
   font-family: 'Baloo';
   font-style: normal;

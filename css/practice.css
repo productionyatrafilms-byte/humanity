@@ -168,9 +168,9 @@
 .slide-text-area {
   position: absolute;
   left: 1126px;
-  top: 455px;
+  top: 410px;   /* moved up 45px so the text clears the Watch Video button */
   width: 697px;
-  height: 318px;
+  height: 363px;
   z-index: 3;
   overflow: hidden;
 }
@@ -184,7 +184,8 @@
   font-size: 36px;
   font-weight: 800;
   color: #fff;
-  text-align: right;
+  text-align: center;
+  white-space: pre-line;   /* so a \n in the text breaks the line */
   text-transform: uppercase;
   line-height: 1.45;
   letter-spacing: 0.5px;
@@ -380,18 +381,22 @@
   opacity: 1;
 }
 
-/* ── Pranam arrow (arowAsset.png with "Pranam" on it): last slide only, just left of the HUMANITY letters ── */
+/* ── Pranam arrow (arowAsset.png with "Pranam" on it): last slide only, above the HUMANITY letters.
+      Units are cqw = 1% of the 1920px canvas width (the same as vw on the page), because the canvas
+      is scaled with a transform, so plain vw would be scaled twice. ── */
+#canvas { container-type: inline-size; }
+
 .pranam-arrow {
   position: absolute;
-  left: 1692px;
-  top: 848px;
-  width: 200px;
+  left: 88.125cqw;
+  top: 37.8125cqw;   /* sits just above the HUMANITY letters */
+  width: 10.4167cqw;
   cursor: pointer;
   z-index: 6;
   line-height: 0;
   opacity: 0;
   pointer-events: none;
-  transform: translateX(30px);
+  transform: translateX(1.5625cqw);
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
@@ -407,7 +412,7 @@
   top: 50%;
   transform: translate(-50%, -50%);
   font-family: var(--font);
-  font-size: 29px;
+  font-size: 1.5104cqw;
   font-weight: 800;
   line-height: 1;
   color: #fff;
@@ -428,11 +433,10 @@
 
 @keyframes pranamArrowNudge {
   0%, 100% { transform: translateX(0); }
-  50%      { transform: translateX(12px); }
+  50%      { transform: translateX(0.625cqw); }
 }
 
-/* ── Last slide: the next arrow goes away, and the HUMANITY letters slide left to make room
-      for the Pranam arrow on their right (so it fits inside the page at any window shape) ── */
+/* ── Last slide: the next arrow goes away; the Pranam arrow shows above the HUMANITY letters ── */
 body.practice-last #next-btn {
   opacity: 0;
   pointer-events: none;
@@ -446,6 +450,10 @@ body.practice-last #next-btn {
   transition: transform 0.5s ease;
 }
 
-body.practice-last .letter-wrap {
-  transform: translateX(-150px);
+
+/* Subtopic title cards: real bold look in English (Hindi / Gujarati already bold). */
+body[data-lang="en"] .practice-titlecard-inner span,
+body[data-lang="en"] .result-titlecard-inner span {
+  font-family: 'BalooBold', sans-serif;
+  font-weight: 800;
 }
