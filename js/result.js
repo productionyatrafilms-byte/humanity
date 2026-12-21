@@ -78,7 +78,7 @@ function updateArrows(idx) {
 // ── Watch Video button ────────────────────────────────────
 watchBtn.addEventListener("click", function () {
     var slide = SLIDES[currentSlide];
-    sessionStorage.setItem("watchVideoSrc",    "assets/images/p2/result-external.mp4");
+    sessionStorage.setItem("watchVideoSrc",    "assets/videos/p2/result-external.mp4");
     sessionStorage.setItem("watchVideoPoster", "assets/images/sample" + (currentSlide + 1) + ".png");
     sessionStorage.setItem("watchVideoFrom",   "result.html");
     sessionStorage.setItem("returnSlide", String(currentSlide));   // come back to this slide after closing the video
