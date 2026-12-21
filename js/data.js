@@ -103,7 +103,7 @@ window.APP_DATA = {
         en: "Share and Help : Share your toys, snacks, or even a kind word. If someone, who has nothing needs help, lend your hand to them. You can also donate your toys to someone.",
         hi: "बाँटें और मदद करें : अपने खिलौने, खाने की चीज़ें और प्यारे शब्द दूसरों के साथ बाँटें। अगर किसी ऐसे व्यक्ति को, जिसके पास कुछ नहीं है, मदद की आवश्यकता हो, तो उनकी मदद के लिए अपना हाथ आगे बढ़ाएँ। आप अपने खिलौने भी किसी को दान कर सकते हैं।",
         gj: "વહેંચો અને મદદ કરો : તમારા રમકડાં, ખાવાની વસ્તુઓ અથવા મીઠા શબ્દો પણ બીજાઓ સાથે વહેંચો. જો કોઈ એવી વ્યક્તિને, જેની પાસે કંઈ નથી, મદદની જરૂર હોય, તો તેમની મદદ માટે તમારો હાથ લંબાવો. તમે તમારા રમકડાં પણ કોઈને દાન કરી શકો છો.",
-        watchVideo: false,
+        watchVideo: true,
       },
       {
         video: "assets/videos/p3/3.mp4",
@@ -169,7 +169,7 @@ window.APP_DATA = {
         en: "Be Nice: Hold the door open for someone or offer a place to elders while traveling in bus, train etc.",
         hi: "अच्छा व्यवहार करें: किसी के लिए दरवाज़ा खोलें या बस, ट्रेन आदि में यात्रा करते समय बड़ों को जगह दें।",
         gj: "સારું વર્તન કરો  : કોઈ માટે દરવાજો ખોલો અથવા બસ, ટ્રેન વગેરેમાં મુસાફરી કરતી વખતે વડીલોને જગ્યા આપો.",
-        watchVideo: false,
+        watchVideo: true,
       },
       {
         video: "assets/videos/p3/12.mp4",
