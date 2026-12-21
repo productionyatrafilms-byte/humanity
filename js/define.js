@@ -80,7 +80,6 @@ function val(selectedLang) {
 // ── Watch Video button ────────────────────────────────────
 watchBtn.addEventListener("click", function () {
     sessionStorage.setItem("watchVideoSrc",    "assets/videos/p1/what-external.mp4");
-    sessionStorage.setItem("watchVideoPoster", "assets/images/sample1.png");
     sessionStorage.setItem("watchVideoFrom",   "define.html");
     SiteSound.nav("videopage.html", "topic");
 });

@@ -54,24 +54,19 @@ function closePage() {
 
 // ── Load video from sessionStorage ───────────────────────
 (function () {
-    var src    = sessionStorage.getItem("watchVideoSrc")    || "";
-    var poster = sessionStorage.getItem("watchVideoPoster") || "assets/images/sample1.png";
+    var src = sessionStorage.getItem("watchVideoSrc") || "";
 
     var video       = document.getElementById("main-video");
     var posterImg   = document.getElementById("video-poster");
 
-    // Always show poster first
-    posterImg.src = poster;
-
     if (src) {
+        // Every external video shows its OWN first frame as the thumbnail
+        // (no shared placeholder image, so no other video's picture appears).
+        posterImg.classList.add("hidden");
+
         video.preload = "auto";
         video.src = src;
         video.load();
-
-        // Hide poster once video can play
-        video.addEventListener("canplay", function () {
-            posterImg.classList.add("hidden");
-        });
 
         video.play().catch(function () {
             // Autoplay blocked — poster stays visible, user can press play via controls
